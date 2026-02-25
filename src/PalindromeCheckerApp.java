@@ -9,30 +9,30 @@ public class PalindromeCheckerApp {
     public static final String APP_NAME = "Palindrome Checker App";
     public static final String APP_VERSION = "1.0";
 
+    // Node class for UC8
+    static class Node {
+        char data;
+        Node next;
+
+        Node(char data) {
+            this.data = data;
+            this.next = null;
+        }
+    }
+
     public static void main(String[] args) {
 
-        // UC1
         displayWelcomeMessage();
-
         System.out.println("\nReady to process the next use case...");
 
-        // UC2
-        checkHardcodedPalindrome();
-
-        // UC3
-        checkPalindromeUsingReverseLoop();
-
-        // UC4
-        checkPalindromeUsingCharArray();
-
-        // UC5
-        checkPalindromeUsingStack();
-
-        // UC6
-        checkPalindromeUsingQueueAndStack();
-
-        // UC7
-        checkPalindromeUsingDeque();
+        checkHardcodedPalindrome();           // UC2
+        checkPalindromeUsingReverseLoop();    // UC3
+        checkPalindromeUsingCharArray();      // UC4
+        checkPalindromeUsingStack();          // UC5
+        checkPalindromeUsingQueueAndStack();  // UC6
+        checkPalindromeUsingDeque();          // UC7
+        checkPalindromeUsingLinkedList();     // UC8
+        checkPalindromeUsingRecursion();      // UC9
     }
 
     // UC1
@@ -49,11 +49,8 @@ public class PalindromeCheckerApp {
         String hardcoded = "madam";
         String reversed = new StringBuilder(hardcoded).reverse().toString();
 
-        if (hardcoded.equals(reversed)) {
-            System.out.println("\nUC2 Result: \"" + hardcoded + "\" is a palindrome.");
-        } else {
-            System.out.println("\nUC2 Result: \"" + hardcoded + "\" is NOT a palindrome.");
-        }
+        System.out.println("\nUC2 Result: \"" + hardcoded + "\" is "
+                + (hardcoded.equals(reversed) ? "" : "NOT ") + "a palindrome.");
     }
 
     // UC3
@@ -65,11 +62,8 @@ public class PalindromeCheckerApp {
             reversed += original.charAt(i);
         }
 
-        if (original.equals(reversed)) {
-            System.out.println("\nUC3 Result: \"" + original + "\" is a palindrome.");
-        } else {
-            System.out.println("\nUC3 Result: \"" + original + "\" is NOT a palindrome.");
-        }
+        System.out.println("\nUC3 Result: \"" + original + "\" is "
+                + (original.equals(reversed) ? "" : "NOT ") + "a palindrome.");
     }
 
     // UC4
@@ -77,8 +71,7 @@ public class PalindromeCheckerApp {
         String input = "level";
         char[] chars = input.toCharArray();
 
-        int left = 0;
-        int right = chars.length - 1;
+        int left = 0, right = chars.length - 1;
         boolean isPalindrome = true;
 
         while (left < right) {
@@ -90,11 +83,8 @@ public class PalindromeCheckerApp {
             right--;
         }
 
-        if (isPalindrome) {
-            System.out.println("\nUC4 Result: \"" + input + "\" is a palindrome.");
-        } else {
-            System.out.println("\nUC4 Result: \"" + input + "\" is NOT a palindrome.");
-        }
+        System.out.println("\nUC4 Result: \"" + input + "\" is "
+                + (isPalindrome ? "" : "NOT ") + "a palindrome.");
     }
 
     // UC5
@@ -102,84 +92,134 @@ public class PalindromeCheckerApp {
         String input = "radar";
         Stack<Character> stack = new Stack<>();
 
-        for (int i = 0; i < input.length(); i++) {
-            stack.push(input.charAt(i));
+        for (char ch : input.toCharArray()) {
+            stack.push(ch);
         }
 
         boolean isPalindrome = true;
-
-        for (int i = 0; i < input.length(); i++) {
-            if (input.charAt(i) != stack.pop()) {
+        for (char ch : input.toCharArray()) {
+            if (ch != stack.pop()) {
                 isPalindrome = false;
                 break;
             }
         }
 
-        if (isPalindrome) {
-            System.out.println("\nUC5 Result: \"" + input + "\" is a palindrome.");
-        } else {
-            System.out.println("\nUC5 Result: \"" + input + "\" is NOT a palindrome.");
-        }
+        System.out.println("\nUC5 Result: \"" + input + "\" is "
+                + (isPalindrome ? "" : "NOT ") + "a palindrome.");
     }
 
     // UC6
     public static void checkPalindromeUsingQueueAndStack() {
         String input = "civic";
-
         Queue<Character> queue = new LinkedList<>();
         Stack<Character> stack = new Stack<>();
 
-        for (int i = 0; i < input.length(); i++) {
-            char ch = input.charAt(i);
+        for (char ch : input.toCharArray()) {
             queue.add(ch);
             stack.push(ch);
         }
 
         boolean isPalindrome = true;
-
         for (int i = 0; i < input.length(); i++) {
-            if (queue.remove() != stack.pop()) {
+            if (!queue.remove().equals(stack.pop())) {
                 isPalindrome = false;
                 break;
             }
         }
 
-        if (isPalindrome) {
-            System.out.println("\nUC6 Result: \"" + input + "\" is a palindrome.");
-        } else {
-            System.out.println("\nUC6 Result: \"" + input + "\" is NOT a palindrome.");
-        }
+        System.out.println("\nUC6 Result: \"" + input + "\" is "
+                + (isPalindrome ? "" : "NOT ") + "a palindrome.");
     }
 
-    // UC7: Deque-Based Optimized Palindrome Checker
+    // UC7
     public static void checkPalindromeUsingDeque() {
-
         String input = "refer";
-
         Deque<Character> deque = new ArrayDeque<>();
 
-        // Insert characters into deque
-        for (int i = 0; i < input.length(); i++) {
-            deque.addLast(input.charAt(i));
+        for (char ch : input.toCharArray()) {
+            deque.addLast(ch);
         }
 
         boolean isPalindrome = true;
-
-        // Compare front and rear
         while (deque.size() > 1) {
-            char front = deque.removeFirst();
-            char rear = deque.removeLast();
-
-            if (front != rear) {
+            if (!deque.removeFirst().equals(deque.removeLast())) {
                 isPalindrome = false;
                 break;
             }
         }
 
-        if (isPalindrome) {
-            System.out.println("\nUC7 Result: \"" + input + "\" is a palindrome.");
-        } else {
-            System.out.println("\nUC7 Result: \"" + input + "\" is NOT a palindrome.");
+        System.out.println("\nUC7 Result: \"" + input + "\" is "
+                + (isPalindrome ? "" : "NOT ") + "a palindrome.");
+    }
+
+    // UC8 (Linked List)
+    public static void checkPalindromeUsingLinkedList() {
+        String input = "noon";
+
+        Node head = null, tail = null;
+
+        for (char ch : input.toCharArray()) {
+            Node newNode = new Node(ch);
+            if (head == null) head = tail = newNode;
+            else {
+                tail.next = newNode;
+                tail = newNode;
+            }
         }
+
+        Node slow = head, fast = head;
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+
+        Node prev = null, current = slow;
+        while (current != null) {
+            Node nextNode = current.next;
+            current.next = prev;
+            prev = current;
+            current = nextNode;
+        }
+
+        Node firstHalf = head, secondHalf = prev;
+        boolean isPalindrome = true;
+
+        while (secondHalf != null) {
+            if (firstHalf.data != secondHalf.data) {
+                isPalindrome = false;
+                break;
+            }
+            firstHalf = firstHalf.next;
+            secondHalf = secondHalf.next;
+        }
+
+        System.out.println("\nUC8 Result: \"" + input + "\" is "
+                + (isPalindrome ? "" : "NOT ") + "a palindrome.");
+    }
+
+    // UC9: Recursive Palindrome Checker
+    public static void checkPalindromeUsingRecursion() {
+
+        String input = "malayalam";
+
+        boolean isPalindrome = isPalindromeRecursive(input, 0, input.length() - 1);
+
+        System.out.println("\nUC9 Result: \"" + input + "\" is "
+                + (isPalindrome ? "" : "NOT ") + "a palindrome.");
+    }
+
+    // Recursive helper method
+    public static boolean isPalindromeRecursive(String str, int start, int end) {
+
+        // Base condition
+        if (start >= end)
+            return true;
+
+        // If characters don’t match
+        if (str.charAt(start) != str.charAt(end))
+            return false;
+
+        // Recursive call
+        return isPalindromeRecursive(str, start + 1, end - 1);
     }
 }
