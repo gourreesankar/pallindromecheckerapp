@@ -1,3 +1,5 @@
+import java.util.Stack;
+
 public class PalindromeCheckerApp {
 
     public static final String APP_NAME = "Palindrome Checker App";
@@ -10,14 +12,17 @@ public class PalindromeCheckerApp {
 
         System.out.println("\nReady to process the next use case...");
 
-        // UC2: Hardcoded palindrome
+        // UC2
         checkHardcodedPalindrome();
 
-        // UC3: Palindrome using string reverse loop
+        // UC3
         checkPalindromeUsingReverseLoop();
 
-        // UC4: Palindrome using character array (Two-pointer technique)
+        // UC4
         checkPalindromeUsingCharArray();
+
+        // UC5
+        checkPalindromeUsingStack();
     }
 
     // UC1: Display application details
@@ -29,7 +34,7 @@ public class PalindromeCheckerApp {
         System.out.println("Welcome! This application checks if a string is a palindrome.");
     }
 
-    // UC2: Hardcoded palindrome using StringBuilder reverse()
+    // UC2: Hardcoded palindrome using StringBuilder
     public static void checkHardcodedPalindrome() {
         String hardcoded = "madam";
         String reversed = new StringBuilder(hardcoded).reverse().toString();
@@ -46,12 +51,10 @@ public class PalindromeCheckerApp {
         String original = "racecar";
         String reversed = "";
 
-        // Reverse string using loop
         for (int i = original.length() - 1; i >= 0; i--) {
             reversed += original.charAt(i);
         }
 
-        // Compare original and reversed
         if (original.equals(reversed)) {
             System.out.println("\nUC3 Result: \"" + original + "\" is a palindrome.");
         } else {
@@ -62,15 +65,12 @@ public class PalindromeCheckerApp {
     // UC4: Palindrome using Character Array and Two-Pointer Technique
     public static void checkPalindromeUsingCharArray() {
         String input = "level";
-
-        // Convert string to character array
         char[] chars = input.toCharArray();
 
         int left = 0;
         int right = chars.length - 1;
         boolean isPalindrome = true;
 
-        // Two-pointer comparison
         while (left < right) {
             if (chars[left] != chars[right]) {
                 isPalindrome = false;
@@ -84,6 +84,36 @@ public class PalindromeCheckerApp {
             System.out.println("\nUC4 Result: \"" + input + "\" is a palindrome.");
         } else {
             System.out.println("\nUC4 Result: \"" + input + "\" is NOT a palindrome.");
+        }
+    }
+
+    // UC5: Palindrome using Stack (LIFO Principle)
+    public static void checkPalindromeUsingStack() {
+
+        String input = "radar";
+        Stack<Character> stack = new Stack<>();
+
+        // Push characters into stack
+        for (int i = 0; i < input.length(); i++) {
+            stack.push(input.charAt(i));
+        }
+
+        boolean isPalindrome = true;
+
+        // Pop characters and compare
+        for (int i = 0; i < input.length(); i++) {
+            char poppedChar = stack.pop();
+
+            if (input.charAt(i) != poppedChar) {
+                isPalindrome = false;
+                break;
+            }
+        }
+
+        if (isPalindrome) {
+            System.out.println("\nUC5 Result: \"" + input + "\" is a palindrome.");
+        } else {
+            System.out.println("\nUC5 Result: \"" + input + "\" is NOT a palindrome.");
         }
     }
 }
