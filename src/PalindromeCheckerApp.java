@@ -1,6 +1,8 @@
 import java.util.Stack;
 import java.util.Queue;
 import java.util.LinkedList;
+import java.util.Deque;
+import java.util.ArrayDeque;
 
 public class PalindromeCheckerApp {
 
@@ -28,6 +30,9 @@ public class PalindromeCheckerApp {
 
         // UC6
         checkPalindromeUsingQueueAndStack();
+
+        // UC7
+        checkPalindromeUsingDeque();
     }
 
     // UC1
@@ -117,29 +122,23 @@ public class PalindromeCheckerApp {
         }
     }
 
-    // UC6: Queue + Stack Based Palindrome Check
+    // UC6
     public static void checkPalindromeUsingQueueAndStack() {
-
         String input = "civic";
 
         Queue<Character> queue = new LinkedList<>();
         Stack<Character> stack = new Stack<>();
 
-        // Enqueue and Push
         for (int i = 0; i < input.length(); i++) {
             char ch = input.charAt(i);
-            queue.add(ch);     // FIFO
-            stack.push(ch);    // LIFO
+            queue.add(ch);
+            stack.push(ch);
         }
 
         boolean isPalindrome = true;
 
-        // Compare dequeue and pop
         for (int i = 0; i < input.length(); i++) {
-            char fromQueue = queue.remove();  // First In First Out
-            char fromStack = stack.pop();     // Last In First Out
-
-            if (fromQueue != fromStack) {
+            if (queue.remove() != stack.pop()) {
                 isPalindrome = false;
                 break;
             }
@@ -149,6 +148,38 @@ public class PalindromeCheckerApp {
             System.out.println("\nUC6 Result: \"" + input + "\" is a palindrome.");
         } else {
             System.out.println("\nUC6 Result: \"" + input + "\" is NOT a palindrome.");
+        }
+    }
+
+    // UC7: Deque-Based Optimized Palindrome Checker
+    public static void checkPalindromeUsingDeque() {
+
+        String input = "refer";
+
+        Deque<Character> deque = new ArrayDeque<>();
+
+        // Insert characters into deque
+        for (int i = 0; i < input.length(); i++) {
+            deque.addLast(input.charAt(i));
+        }
+
+        boolean isPalindrome = true;
+
+        // Compare front and rear
+        while (deque.size() > 1) {
+            char front = deque.removeFirst();
+            char rear = deque.removeLast();
+
+            if (front != rear) {
+                isPalindrome = false;
+                break;
+            }
+        }
+
+        if (isPalindrome) {
+            System.out.println("\nUC7 Result: \"" + input + "\" is a palindrome.");
+        } else {
+            System.out.println("\nUC7 Result: \"" + input + "\" is NOT a palindrome.");
         }
     }
 }
