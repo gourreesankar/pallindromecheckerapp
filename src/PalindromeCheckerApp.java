@@ -1,4 +1,6 @@
 import java.util.Stack;
+import java.util.Queue;
+import java.util.LinkedList;
 
 public class PalindromeCheckerApp {
 
@@ -7,7 +9,7 @@ public class PalindromeCheckerApp {
 
     public static void main(String[] args) {
 
-        // UC1: Display welcome message
+        // UC1
         displayWelcomeMessage();
 
         System.out.println("\nReady to process the next use case...");
@@ -23,9 +25,12 @@ public class PalindromeCheckerApp {
 
         // UC5
         checkPalindromeUsingStack();
+
+        // UC6
+        checkPalindromeUsingQueueAndStack();
     }
 
-    // UC1: Display application details
+    // UC1
     public static void displayWelcomeMessage() {
         System.out.println("======================================");
         System.out.println("        " + APP_NAME);
@@ -34,7 +39,7 @@ public class PalindromeCheckerApp {
         System.out.println("Welcome! This application checks if a string is a palindrome.");
     }
 
-    // UC2: Hardcoded palindrome using StringBuilder
+    // UC2
     public static void checkHardcodedPalindrome() {
         String hardcoded = "madam";
         String reversed = new StringBuilder(hardcoded).reverse().toString();
@@ -46,7 +51,7 @@ public class PalindromeCheckerApp {
         }
     }
 
-    // UC3: Palindrome using string reverse loop
+    // UC3
     public static void checkPalindromeUsingReverseLoop() {
         String original = "racecar";
         String reversed = "";
@@ -62,7 +67,7 @@ public class PalindromeCheckerApp {
         }
     }
 
-    // UC4: Palindrome using Character Array and Two-Pointer Technique
+    // UC4
     public static void checkPalindromeUsingCharArray() {
         String input = "level";
         char[] chars = input.toCharArray();
@@ -87,24 +92,19 @@ public class PalindromeCheckerApp {
         }
     }
 
-    // UC5: Palindrome using Stack (LIFO Principle)
+    // UC5
     public static void checkPalindromeUsingStack() {
-
         String input = "radar";
         Stack<Character> stack = new Stack<>();
 
-        // Push characters into stack
         for (int i = 0; i < input.length(); i++) {
             stack.push(input.charAt(i));
         }
 
         boolean isPalindrome = true;
 
-        // Pop characters and compare
         for (int i = 0; i < input.length(); i++) {
-            char poppedChar = stack.pop();
-
-            if (input.charAt(i) != poppedChar) {
+            if (input.charAt(i) != stack.pop()) {
                 isPalindrome = false;
                 break;
             }
@@ -114,6 +114,41 @@ public class PalindromeCheckerApp {
             System.out.println("\nUC5 Result: \"" + input + "\" is a palindrome.");
         } else {
             System.out.println("\nUC5 Result: \"" + input + "\" is NOT a palindrome.");
+        }
+    }
+
+    // UC6: Queue + Stack Based Palindrome Check
+    public static void checkPalindromeUsingQueueAndStack() {
+
+        String input = "civic";
+
+        Queue<Character> queue = new LinkedList<>();
+        Stack<Character> stack = new Stack<>();
+
+        // Enqueue and Push
+        for (int i = 0; i < input.length(); i++) {
+            char ch = input.charAt(i);
+            queue.add(ch);     // FIFO
+            stack.push(ch);    // LIFO
+        }
+
+        boolean isPalindrome = true;
+
+        // Compare dequeue and pop
+        for (int i = 0; i < input.length(); i++) {
+            char fromQueue = queue.remove();  // First In First Out
+            char fromStack = stack.pop();     // Last In First Out
+
+            if (fromQueue != fromStack) {
+                isPalindrome = false;
+                break;
+            }
+        }
+
+        if (isPalindrome) {
+            System.out.println("\nUC6 Result: \"" + input + "\" is a palindrome.");
+        } else {
+            System.out.println("\nUC6 Result: \"" + input + "\" is NOT a palindrome.");
         }
     }
 }
