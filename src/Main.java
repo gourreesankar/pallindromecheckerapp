@@ -1,29 +1,21 @@
 import java.util.*;
 
 // ===============================
-// UC11 Service Class (OOP)
+// UC11 - OOP Service
 // ===============================
 class PalindromeService {
     public boolean check(String input) {
-        if (input == null || input.isEmpty())
-            return false;
-
         input = input.toLowerCase().replaceAll("[^a-z0-9]", "");
-
         Stack<Character> stack = new Stack<>();
-        for (char ch : input.toCharArray())
-            stack.push(ch);
-
-        for (char ch : input.toCharArray())
-            if (ch != stack.pop())
-                return false;
-
+        for (char c : input.toCharArray()) stack.push(c);
+        for (char c : input.toCharArray())
+            if (c != stack.pop()) return false;
         return true;
     }
 }
 
 // ===============================
-// UC12 Strategy Pattern
+// UC12 - Strategy Pattern
 // ===============================
 interface PalindromeStrategy {
     boolean checkPalindrome(String input);
@@ -33,11 +25,9 @@ class StackStrategy implements PalindromeStrategy {
     public boolean checkPalindrome(String input) {
         input = input.toLowerCase().replaceAll("[^a-z0-9]", "");
         Stack<Character> stack = new Stack<>();
-        for (char ch : input.toCharArray())
-            stack.push(ch);
-        for (char ch : input.toCharArray())
-            if (ch != stack.pop())
-                return false;
+        for (char c : input.toCharArray()) stack.push(c);
+        for (char c : input.toCharArray())
+            if (c != stack.pop()) return false;
         return true;
     }
 }
@@ -45,12 +35,10 @@ class StackStrategy implements PalindromeStrategy {
 class DequeStrategy implements PalindromeStrategy {
     public boolean checkPalindrome(String input) {
         input = input.toLowerCase().replaceAll("[^a-z0-9]", "");
-        Deque<Character> deque = new ArrayDeque<>();
-        for (char ch : input.toCharArray())
-            deque.addLast(ch);
-        while (deque.size() > 1)
-            if (!deque.removeFirst().equals(deque.removeLast()))
-                return false;
+        Deque<Character> dq = new ArrayDeque<>();
+        for (char c : input.toCharArray()) dq.addLast(c);
+        while (dq.size() > 1)
+            if (!dq.removeFirst().equals(dq.removeLast())) return false;
         return true;
     }
 }
@@ -69,12 +57,9 @@ class PalindromeContext {
 }
 
 // ===============================
-// MAIN APPLICATION
+// MAIN CLASS
 // ===============================
 public class Main {
-
-    public static final String APP_NAME = "Palindrome Checker App";
-    public static final String VERSION = "3.0";
 
     static class Node {
         char data;
@@ -84,7 +69,9 @@ public class Main {
 
     public static void main(String[] args) {
 
-        displayWelcome();
+        System.out.println("======================================");
+        System.out.println("Palindrome Checker App (UC1–UC13)");
+        System.out.println("======================================");
 
         checkUC2();
         checkUC3();
@@ -97,13 +84,7 @@ public class Main {
         checkUC10();
         checkUC11();
         checkUC12();
-    }
-
-    // UC1
-    static void displayWelcome() {
-        System.out.println("======================================");
-        System.out.println(APP_NAME + " - Version " + VERSION);
-        System.out.println("======================================");
+        checkUC13();
     }
 
     // UC2
@@ -115,19 +96,17 @@ public class Main {
     // UC3
     static void checkUC3() {
         String s = "racecar", r = "";
-        for (int i = s.length() - 1; i >= 0; i--)
-            r += s.charAt(i);
+        for (int i = s.length() - 1; i >= 0; i--) r += s.charAt(i);
         System.out.println("UC3: " + s.equals(r));
     }
 
     // UC4
     static void checkUC4() {
         String s = "level";
-        char[] arr = s.toCharArray();
-        int l = 0, r = arr.length - 1;
+        int l = 0, r = s.length() - 1;
         boolean result = true;
         while (l < r)
-            if (arr[l++] != arr[r--]) { result = false; break; }
+            if (s.charAt(l++) != s.charAt(r--)) { result = false; break; }
         System.out.println("UC4: " + result);
     }
 
@@ -230,5 +209,24 @@ public class Main {
         System.out.println("UC12 Stack Strategy: " + context.execute(input));
         context.setStrategy(new DequeStrategy());
         System.out.println("UC12 Deque Strategy: " + context.execute(input));
+    }
+
+    // UC13 - Performance Comparison
+    static void checkUC13() {
+        String input = "A man a plan a canal Panama";
+        input = input.toLowerCase().replaceAll("[^a-z0-9]", "");
+
+        long start1 = System.nanoTime();
+        new StringBuilder(input).reverse().toString().equals(input);
+        long time1 = System.nanoTime() - start1;
+
+        long start2 = System.nanoTime();
+        int l = 0, r = input.length() - 1;
+        while (l < r) { if (input.charAt(l++) != input.charAt(r--)) break; }
+        long time2 = System.nanoTime() - start2;
+
+        System.out.println("UC13 Performance:");
+        System.out.println("Reverse Method Time: " + time1 + " ns");
+        System.out.println("Two Pointer Time: " + time2 + " ns");
     }
 }
